@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css files/sign in.css">
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="logo">
+        <img src="./images/logo.png" alt="Logo" />
+        <h1>....</h1>
+      </div>
+
+      <div class="message">
+        <p id="message"></p>
+        <input type="email" id="email" placeholder="Enter your email" /><br />
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+        /><br />
+
+        <button onClick="signUp()">Sign Up</button>
+        <button onClick="signIn()">Sign In</button>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-auth-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyAgqFwwyEOS0W32ElHHsQLD65Tl6tH-PtM",
+        authDomain: "hacaton-1.firebaseapp.com",
+        projectId: "hacaton-1",
+        storageBucket: "hacaton-1.firebasestorage.app",
+        messagingSenderId: "155660324259",
+        appId: "1:155660324259:web:deeead8c3c00b01c3a1e16",
+        measurementId: "G-9ZCRT5FKKT",
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="../javascript files/script.js"></script>
+  </body>
+</html>
