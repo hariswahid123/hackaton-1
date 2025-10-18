@@ -7,13 +7,13 @@
     <title>Document</title>
   </head>
   <body>
+    <main>
     <div class="form-container">
       <div class="logo">
-        <img src="./images/logo.png" alt="Logo" />
-        <h1>....</h1>
+        <h1>AI</h1>
       </div>
 
-      <div class="message">
+      <div class="form-p-2">
         <p id="message"></p>
         <input type="email" id="email" placeholder="Enter your email" /><br />
         <input
@@ -22,10 +22,11 @@
           placeholder="Enter your password"
         /><br />
 
-        <button onClick="signUp()">Sign Up</button>
-        <button onClick="signIn()">Sign In</button>
+        <button onClick="signUp()" class="signUp">Sign Up</button>
+        <button onClick="signIn()" class="signIn">Sign In</button>
       </div>
     </div>
+    </main>
 
     <script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore-compat.js"></script>

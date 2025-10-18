@@ -62,10 +62,47 @@ firebase.auth().signOut().then(() => {
 }
 
 
+// fire store 
 
+const db = firebase.firestore();
+let input = document.getElementById("text"); 
+let chatChild = document.querySelector(".chat-child")
 
+function sendPlan(){
 
+    let p = document.createElement("p")
+    p.textContent = input.value;
+    const chatChild = document.getElementById("chat-child");
+  const msg = input.value.trim();
 
+  if (msg === "") return;
 
+  // ✅ Create message bubble
+  const bubble = document.createElement("div");
+  bubble.classList.add("chat-message");
+  bubble.textContent = msg;
+
+  // ✅ Add to chat box
+  chatChild.appendChild(bubble);
+
+  // ✅ Scroll to bottom
+  chatChild.scrollTop = chatChild.scrollHeight;
+
+  // ✅ Clear input
+  input.value = "";
+
+db.collection("chats").add({
+    text : input.value,
+    uid : auth.currentUser.uid
+})
+.then((docRef) => {
+    console.log("Document written with ID: ", docRef.id);
+    input.value = "";
+
+})
+.catch((error) => {
+    console.error("Error adding document: ", error);
+});
+}
 
 
