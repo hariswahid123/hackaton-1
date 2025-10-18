@@ -77,18 +77,14 @@ function sendPlan(){
 
   if (msg === "") return;
 
-  // ✅ Create message bubble
   const bubble = document.createElement("div");
   bubble.classList.add("chat-message");
   bubble.textContent = msg;
 
-  // ✅ Add to chat box
   chatChild.appendChild(bubble);
 
-  // ✅ Scroll to bottom
   chatChild.scrollTop = chatChild.scrollHeight;
 
-  // ✅ Clear input
   input.value = "";
 
 db.collection("chats").add({
